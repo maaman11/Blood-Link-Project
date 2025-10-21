@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Blood Link</title>
+  <script src="languages.js"> </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: url('background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      background-color: #f9fafb;
+      color: #111;
+      min-height: 100vh;
+    }
+
+    #page-transition {
+      backdrop-filter: blur(4px);
+      background-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .fade-container {
+      animation: fadeInUp 1s ease-out forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="page-transition" class="transition-opacity duration-700 opacity-0">
+    <!-- Navbar -->
+    <nav class="flex justify-between items-center px-6 py-4 bg-white shadow">
+        <div class="text-2xl font-bold">
+          Blood <span class="text-red-600">Link</span>
+        </div>
+        <ul class="flex gap-6 font-medium">
+          <li><a href="homepage.html" data-translate="nav_home">Home</a></li>
+          <li><a href="about.html" class="underline text-red-600" data-translate="nav_about">About</a></li>
+          <li><a href="services.html" data-translate="nav_services">Services</a></li>
+          <li><a href="blogs.html" data-translate="nav_blogs">Blogs</a></li>
+        </ul>
+        <a href="chooseRole.html" class="bg-red-500 text-white px-4 py-2 rounded-full shadow hover:bg-red-600" data-translate="nav_book">
+          Book Appointment
+        </a>
+      </nav>
+      
+      <!-- Mission & Impact Section -->
+      <section class="px-6 md:px-20 py-20 text-center fade-container">
+        <p class="inline-block bg-white px-4 py-1 text-sm font-medium rounded-full shadow text-gray-700 mb-4" data-translate="about_established">
+          ✨ Established 2025
+        </p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4" data-translate="about_heading">Pioneering the Future of Blood Donation</h2>
+        <p class="text-gray-500 max-w-2xl mx-auto mb-10" data-translate="about_description">
+          Building trust, saving lives, and innovating the way blood donations are managed across Saudi Arabia.
+        </p>
+        <div class="flex flex-col lg:flex-row gap-10 justify-center items-center">
+          <img src="BloodDonation1.jpg" alt="Blood Donation" class="w-72 rounded-xl shadow-lg" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left">
+            <div>
+              <h3 class="font-semibold" data-translate="about_trust_title">Trusted by Donors & Hospitals</h3>
+              <p class="text-sm text-gray-600" data-translate="about_trust_desc">Over 1,000 active users and 30+ hospital partners across Saudi Arabia.</p>
+            </div>
+            <div>
+              <h3 class="font-semibold" data-translate="about_impact_title">Life-Saving Impact</h3>
+              <p class="text-sm text-gray-600" data-translate="about_impact_desc">Real-time donation requests fulfilled in under 1 hour for emergencies.</p>
+            </div>
+            <div>
+              <h3 class="font-semibold" data-translate="about_tech_title">Tech-Driven Innovation</h3>
+              <p class="text-sm text-gray-600" data-translate="about_tech_desc">Smart blood matching, location alerts, and seamless donor tracking.</p>
+            </div>
+            <div>
+              <h3 class="font-semibold" data-translate="about_community_title">Community-Driven Mission</h3>
+              <p class="text-sm text-gray-600" data-translate="about_community_desc">Built by students to empower communities and promote donation culture.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Team Section -->
+      <section id="team" class="px-6 md:px-20 py-20 text-center fade-container">
+        <p class="inline-block bg-white px-4 py-1 text-sm font-medium rounded-full shadow text-gray-700 mb-4" data-translate="about_team_badge">
+          💡 Team
+        </p>
+        <!-- SEU logo -->
+         <img src="seu-logo.png" alt="SEU Logo" style="height: 50px; margin: 0 auto 20px;" />
+         <h2 class="text-3xl md:text-4xl font-bold mb-2" data-translate="about_team_heading">
+            Meet the Team Behind Blood Link
+        </h2>
+        <p class="text-gray-500 max-w-2xl mx-auto mb-10" data-translate="about_team_desc">
+            Developed by Saudi Electronic University students, Blood Link is a research-driven platform designed to improve the way donors and hospitals connect.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          <div class="bg-white p-4 rounded-xl shadow text-center">
+            <img src="backend.png" alt="" class="w-12 mx-auto mb-4" />
+            <h3 class="font-semibold">
+            <a href="yara-alrasheed.html" class="text-red-700 hover:underline" data-translate="member_yara_alrasheed">
+                Yara Alrasheed
+              </a>            
+            </h3>
+              <p class="text-sm text-gray-600" data-translate="role_backend">System Integrator & Backend Developer</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl shadow text-center">
+            <img src="IDEA.webp" alt="" class="w-12 mx-auto mb-4" />
+            <h3 class="font-semibold">
+                <a href="yara-alqarni.html" class="text-red-700 hover:underline" data-translate="member_yara_alqarni">Yara Alqarni</a>
+              </h3>
+            <p class="text-sm text-gray-600" data-translate="role_leader">Project Leader & Concept Creator</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl shadow text-center">
+            <img src="frontend.png" alt="" class="w-12 mx-auto mb-4" />
+            <h3 class="font-semibold">
+                <a href="maha-aman.html" class="text-red-700 hover:underline" data-translate="member_maha_aman">Maha Aman</a>
+              </h3>            
+              <p class="text-sm text-gray-600" data-translate="role_frontend">Frontend Developer & UI Designer</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl shadow text-center">
+            <img src="schedule.webp" alt="" class="w-12 mx-auto mb-4" />
+            <h3 class="font-semibold">
+                <a href="reef-alharthi.html" class="text-red-700 hover:underline" data-translate="member_reef_alharthi">Reef Alharthi</a>
+              </h3>
+              <p class="text-sm text-gray-600" data-translate="role_scheduler">Appointment Scheduler</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl shadow text-center">
+            <img src="req-donation.png" alt="" class="w-12 mx-auto mb-4" />
+            <h3 class="font-semibold">
+                <a href="deemah-alturki.html" class="text-red-700 hover:underline" data-translate="member_deemah_alturki">Deemah Alturki</a>
+              </h3>            
+              <p class="text-sm text-gray-600" data-translate="role_requests">Donation Request Manager</p>
+          </div>
+        </div>
+      </section>
+  </div>
+
+<!-- Footer -->
+<footer class="bg-gradient-to-r from-white via-cyan-50 to-white text-gray-700 text-sm mt-20 px-6 md:px-20 pt-12 pb-4 border-t">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div>
+        <h2 class="text-xl font-bold mb-2">Blood <span class="text-red-600">Link</span></h2>        
+        <p data-translate="footer_desc">Blood Link connects donors to hospitals across Saudi Arabia. Schedule your donation and help save lives.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-2" data-translate="footer_contact">Contact</h3>
+        <ul class="space-y-1">
+          <li>📞 +966 5XXXXXXX</li>
+          <li>📧 suppbloodlink@gmail.com</li>
+          <li>📍 Riyadh, Saudi Arabia</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-2" data-translate="footer_links">Quick Access</h3>
+        <ul class="space-y-1">
+          <li><a href="about.html" data-translate="nav_about">About</a></li>
+          <li><a href="services.html" data-translate="nav_services">Services</a></li>
+          <li><a href="privacy.html" data-translate="footer_privacy">Privacy Policy</a></li>
+          <li><a href="terms.html" data-translate="footer_terms">Terms of Use</a></li>
+          <li><a href="cookies.html" data-translate="footer_cookies">Cookie Usage</a></li>
+        </ul>
+        
+      </div>
+      <div>
+        <h3 class="font-semibold mb-2" data-translate="footer_social">Social Connect</h3>
+        <div class="flex space-x-3 mt-2">
+          <a href="#"><img src="linkedin-logo.png" class="w-6 h-6" alt="LinkedIn"></a>
+          <a href="#"><img src="x-logo.jpg" class="w-6 h-6" alt="X"></a>
+          <a href="#"><img src="whatsapp-logo.png" class="w-6 h-6" alt="WhatsApp"></a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-300 mt-8 pt-4 text-center text-xs text-gray-500">
+      <p data-translate="footer_copyright">© 2025 Blood Link — Empowering lives through smart blood donation. All rights reserved.</p>
+      <p class="mt-1" data-translate="footer_credit">Made with ❤️ by students in Saudi Electronic University</p>
+    </div>
+  </footer>
+  
+  <script>
+    const transitionEl = document.getElementById('page-transition');
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        transitionEl.classList.remove('opacity-0');
+        transitionEl.classList.add('opacity-100');
+      }, 10);
+    });
+
+    let translations = {};
+
+// Load languages.json dynamically
+fetch('languages.json')
+  .then(response => response.json())
+  .then(data => {
+    translations = data;
+  });
+
+// Language switcher logic
+document.getElementById('language-selector').addEventListener('change', function () {
+  const lang = this.value;
+  document.querySelectorAll('[data-translate]').forEach(el => {
+    const key = el.getAttribute('data-translate');
+    if (translations[lang] && translations[lang][key]) {
+      el.innerHTML = translations[lang][key];
+    }
+  });
+  document.documentElement.lang = lang;
+});
+  </script>
+</body>
+</html>

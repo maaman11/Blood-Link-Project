@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script src="languages.js"></script>
+  <title>Hospital Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: url('background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 40px;
+      color: #333;
+    }
+    h1, h3 { color: #b30000; text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2); }
+    .card {
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      padding: 25px;
+      margin-bottom: 30px;
+    }
+    table { background: white; border-radius: 10px; overflow: hidden; }
+    th { background-color: #b30000; color: white; }
+    .btn-danger { background-color: #b30000; border: none; }
+    .btn-danger:hover { background-color: #800000; }
+    #logoutBtn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      background-color: #d9534f;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .form-control, .form-select { border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Optional Language Switcher -->
+    <div class="mb-3 text-end">
+      <select id="language-selector" class="form-select w-auto d-inline">
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+      </select>
+    </div>
+
+    <h1 class="mb-4 text-center" data-translate="hospital_dashboard_title">🏥 Hospital Dashboard</h1>
+
+    <!-- Profile Section -->
+    <div id="hospitalProfile" class="card text-center"></div>
+
+    <!-- Request Form -->
+    <div class="card">
+      <h3 data-translate="hospital_request_heading">🩸 Send Blood Request to Admin</h3>
+      <form id="hospitalRequestForm" class="row g-3 mt-2">
+        <div class="col-md-4">
+          <label for="hospitalBloodType" class="form-label" data-translate="form_blood_type">Blood Type:</label>
+          <select id="hospitalBloodType" class="form-select" required>
+            <option value="A+">A+</option><option value="A-">A-</option>
+            <option value="B+">B+</option><option value="B-">B-</option>
+            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+            <option value="O+">O+</option><option value="O-">O-</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="hospitalQuantity" class="form-label" data-translate="form_quantity">Quantity (units):</label>
+          <input type="number" id="hospitalQuantity" class="form-control" required min="1">
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+          <div class="form-check">
+            <input type="checkbox" id="hospitalUrgent" class="form-check-input">
+            <label for="hospitalUrgent" class="form-check-label">Urgent</label>
+          </div>
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn btn-danger w-100" data-translate="btn_send_request">Send Request</button>
+          <p id="hospitalRequestMsg" class="mt-2 text-center"></p>
+        </div>
+      </form>
+    </div>
+
+    <!-- Requests Table -->
+    <div class="card">
+      <h3 data-translate="requests_table_title">📋 Donation Requests Sent</h3>
+      <div class="table-responsive mt-3">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th data-translate="col_blood_type">Blood Type</th>
+              <th data-translate="col_quantity">Quantity</th>
+              <th data-translate="col_urgent">Urgent</th>
+              <th data-translate="col_status">Status</th>
+              <th data-translate="col_date">Date</th>
+            </tr>
+          </thead>
+          <tbody id="hospitalRequests"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Check Patient Eligibility -->
+    <div class="card">
+      <h3 data-translate="check_eligibility_title">🔍 Check Patient Eligibility</h3>
+      <form id="checkEligibilityForm" class="row g-3 mt-2">
+        <div class="col-md-6">
+          <label for="checkPatientId" class="form-label">Patient ID:</label>
+          <input type="number" id="checkPatientId" class="form-control" required>
+        </div>
+        <div class="col-md-6 d-flex align-items-end">
+          <button type="submit" class="btn btn-outline-primary w-100" data-translate="btn_check">Check</button>
+        </div>
+      </form>
+      <div id="eligibilityResult" class="mt-3 alert alert-light border shadow-sm" style="display: none;"></div>
+    </div>
+
+    <!-- Update Patient Status -->
+    <div class="card">
+      <h3 data-translate="update_status_title">🧪 Update Patient Eligibility</h3>
+      <form id="updateStatusForm" class="row g-3 mt-2">
+        <div class="col-md-6">
+          <label for="patientId" class="form-label">Patient ID:</label>
+          <input type="number" id="patientId" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+          <label for="statusSelect" class="form-label" data-translate="form_status">Status:</label>
+          <select id="statusSelect" class="form-select" required>
+            <option value="eligible" data-translate="eligible">Eligible</option>
+            <option value="ineligible" data-translate="not_eligible">Ineligible</option>
+          </select>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+          <button type="submit" class="btn btn-outline-success w-100" data-translate="btn_update">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Logout Button -->
+  <button id="logoutBtn" data-translate="btn_logout">Logout</button>
+
+  <script src="config.js"></script>
+  <script>
+    let translations = {};
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const token = localStorage.getItem("hospitalToken");
+      if (!token) return alert("Missing token.");
+
+      loadProfile(token);
+      loadRequests(token);
+      setupListeners(token);
+      loadTranslations();
+    });
+
+    function setupListeners(token) {
+      document.getElementById("hospitalRequestForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+        const bloodType = document.getElementById("hospitalBloodType").value;
+        const quantity = document.getElementById("hospitalQuantity").value;
+        const isUrgent = document.getElementById("hospitalUrgent").checked;
+        const res = await fetch(`${BASE_URL}/hospital/send-request`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+          body: JSON.stringify({ bloodType, quantity, isUrgent })
+        });
+        const msg = await res.json();
+        document.getElementById("hospitalRequestMsg").textContent = msg.message || "Request sent.";
+        loadRequests(token);
+        this.reset();
+      });
+
+      document.getElementById("checkEligibilityForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const id = document.getElementById("checkPatientId").value;
+        const box = document.getElementById("eligibilityResult");
+        box.style.display = "block";
+        try {
+          const res = await fetch(`${BASE_URL}/hospital/patient/${id}/eligibility`, {
+            headers: { Authorization: "Bearer " + token }
+          });
+          const data = await res.json();
+          if (!res.ok) return box.innerHTML = `<strong class="text-danger">${data.error}</strong>`;
+          box.innerHTML = `
+            <strong>Status:</strong> ${data.is_eligible ? "<span class='text-success'>Eligible</span>" : "<span class='text-danger'>Ineligible</span>"}<br>
+            <strong>Checked On:</strong> ${new Date(data.check_date).toLocaleString()}<br>
+            <strong>Reason:</strong> <em>${data.reason}</em>
+          `;
+        } catch {
+          box.innerHTML = `<span class="text-danger">Failed to fetch eligibility.</span>`;
+        }
+      });
+
+      document.getElementById("updateStatusForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const id = document.getElementById('patientId').value;
+        const status = document.getElementById('statusSelect').value;
+        const res = await fetch(`${BASE_URL}/hospital/patient/${id}/status`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+          body: JSON.stringify({ status })
+        });
+        const data = await res.json();
+        alert(data.message || data.error);
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        localStorage.removeItem("hospitalToken");
+        window.location.href = "chooseRole.html";
+      });
+    }
+
+    async function loadProfile(token) {
+      const res = await fetch(`${BASE_URL}/hospital/profile`, {
+        headers: { Authorization: "Bearer " + token }
+      });
+      const p = await res.json();
+      document.getElementById("hospitalProfile").innerHTML = `
+        <h4>${p.name}</h4>
+        <p><strong>Location:</strong> ${p.location}</p>
+        <p><strong>Address:</strong> ${p.address}</p>
+        <p><strong>Email:</strong> ${p.email}</p>
+      `;
+    }
+
+    async function loadRequests(token) {
+      const res = await fetch(`${BASE_URL}/hospital/requests`, {
+        headers: { Authorization: "Bearer " + token }
+      });
+      const data = await res.json();
+      const table = document.getElementById("hospitalRequests");
+      table.innerHTML = data.requests.map(req => `
+        <tr>
+          <td>${req.blood_type}</td>
+          <td>${req.quantity}</td>
+          <td>${req.is_urgent ? "Yes" : "No"}</td>
+          <td>${req.status}</td>
+          <td>${new Date(req.request_date).toLocaleDateString()}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadTranslations() {
+      try {
+        const res = await fetch("languages.json");
+        translations = await res.json();
+        const langSelector = document.getElementById("language-selector");
+        const currentLang = localStorage.getItem("language") || "en";
+
+        if (translations[currentLang]) {
+          document.querySelectorAll("[data-translate]").forEach(el => {
+            const key = el.getAttribute("data-translate");
+            if (translations[currentLang][key]) {
+              el.innerHTML = translations[currentLang][key];
+            }
+          });
+        }
+
+        if (langSelector) {
+          langSelector.value = currentLang;
+          langSelector.addEventListener("change", () => {
+            localStorage.setItem("language", langSelector.value);
+            location.reload();
+          });
+        }
+      } catch (err) {
+        console.error("Language load failed:", err);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cookie Policy | Blood Link</title>
+  <script src="languages.js"> </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f9fafb;
+      color: #111;
+      padding: 2rem;
+    }
+  </style>
+</head>
+<body class="max-w-2xl mx-auto">
+    <h1 class="text-3xl mb-6" data-translate="cookie_title">Cookie Usage Statement</h1>
+
+    <p data-translate="cookie_intro">
+      <strong>Blood Link</strong> does not use cookies to store or track any personal information.
+      Our platform uses secure APIs and CORS (Cross-Origin Resource Sharing) protocols to ensure data communication
+      between clients and servers — without relying on browser-based cookies.
+    </p>
+    
+    <p class="mt-6 text-sm text-gray-500" data-translate="cookie_future_note">
+      If we implement cookies in the future, this page will be updated to reflect that.
+    </p>
+    
+    <p class="text-xs text-gray-400 mt-8" data-translate="cookie_footer">
+      © 2025 Blood Link. All rights reserved.
+    </p>
+    
+  <script>
+      let translations = {};
+
+// Load languages.json dynamically
+fetch('languages.json')
+  .then(response => response.json())
+  .then(data => {
+    translations = data;
+  });
+
+// Language switcher logic
+document.getElementById('language-selector').addEventListener('change', function () {
+  const lang = this.value;
+  document.querySelectorAll('[data-translate]').forEach(el => {
+    const key = el.getAttribute('data-translate');
+    if (translations[lang] && translations[lang][key]) {
+      el.innerHTML = translations[lang][key];
+    }
+  });
+  document.documentElement.lang = lang;
+});
+  </script>
+</body>
+</html>

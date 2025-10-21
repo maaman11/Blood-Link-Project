@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="languages.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-translate="donor_eligibility_status">Donor Eligibility Status</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      background: url('background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      color: #fff;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      flex-direction: column;
+    }
+
+    h1 {
+      color: #d9534f;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      animation: fadeInDown 1s ease-in-out;
+    }
+
+    table {
+      width: 90%;
+      margin-top: 20px;
+      border-collapse: collapse;
+      background-color: rgba(255, 255, 255, 0.8);
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      animation: fadeInUp 1s ease-in-out;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: center;
+      font-size: 1rem;
+      color: black;
+    }
+
+    th {
+      background-color: #d9534f;
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    .eligible {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .not-eligible {
+      background-color: #f44336;
+      color: white;
+    }
+
+    .error-message {
+      color: #d9534f;
+      font-weight: bold;
+      margin: 20px;
+    }
+
+    .loading {
+      color: #fff;
+      font-style: italic;
+      font-size: 1.2rem;
+    }
+
+    .home-link {
+      display: block;
+      text-align: center;
+      margin: 20px auto;
+      font-size: 1.2rem;
+      color: #d32f2f;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .home-link:hover {
+      text-decoration: underline;
+      color: #b30000;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      table {
+        width: 100%;
+        font-size: 0.9rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .loading, .error-message {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 data-translate="donor_eligibility_status">Donor Eligibility Status</h1>
+
+  <div id="loadingMessage" class="loading" data-translate="loading_data">Loading donor data...</div>
+  <div id="errorMessage" class="error-message" data-translate="load_error"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th data-translate="name">Name</th>
+        <th data-translate="age">Age</th>
+        <th data-translate="weight">Weight</th>
+        <th data-translate="eligibility">Eligibility</th>
+        <th data-translate="reason">Reason</th>
+        <th data-translate="diseases">Diseases</th>
+        <th data-translate="medications">Medications</th>
+      </tr>
+    </thead>
+    <tbody id="donorTable"></tbody>
+  </table>
+
+  <a href="adminDashboard.html" class="home-link" data-translate="back_to_home">🏠 Back to Home</a>
+
+  <script src="config.js"></script>
+  <script>
+    let translations = {};
+    const lang = localStorage.getItem("language") || "en";
+
+    document.addEventListener("DOMContentLoaded", function () {
+      if (localStorage.getItem("isAdmin") !== "true" || !localStorage.getItem("adminToken")) {
+        window.location.href = "adminLogin.html";
+        return;
+      }
+
+      fetchDonorEligibility();
+      loadTranslations();
+    });
+
+    async function fetchDonorEligibility() {
+      try {
+        document.getElementById("loadingMessage").style.display = "block";
+        document.getElementById("errorMessage").textContent = "";
+
+        const response = await fetch(`${BASE_URL}/donors/eligibility`, {
+          headers: {
+            'Authorization': `Bearer ${localStorage.getItem('adminToken')}`,
+            'Content-Type': 'application/json'
+          }
+        });
+
+        if (response.status === 401) {
+          localStorage.removeItem("adminToken");
+          localStorage.removeItem("isAdmin");
+          window.location.href = "adminLogin.html";
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error(`Server error: ${response.status}`);
+        }
+
+        const donors = await response.json();
+        renderDonorTable(donors);
+      } catch (error) {
+        console.error("Fetch error:", error);
+        document.getElementById("errorMessage").textContent =
+          translations[lang]?.fetch_error || "Failed to load data. Please try again later.";
+      } finally {
+        document.getElementById("loadingMessage").style.display = "none";
+      }
+    }
+
+    function renderDonorTable(donors) {
+  const tableBody = document.getElementById("donorTable");
+  tableBody.innerHTML = "";
+
+  if (!donors || donors.length === 0) {
+    const row = document.createElement("tr");
+    row.innerHTML = `<td colspan="7">${translations[lang]?.no_donor_data || 'No donor data available'}</td>`;
+    tableBody.appendChild(row);
+    return;
+  }
+
+  donors.forEach(donor => {
+    const eligibilityKey = donor.is_eligible ? 'eligible' : 'not_eligible';
+    const eligibilityText = translations[lang]?.[eligibilityKey] || eligibilityKey;
+
+    const reasonText = translateEligibilityReason(donor.reason);
+
+    const diseasesList = donor.diseases
+      ? donor.diseases
+          .split(',')
+          .map(disease => translations[lang]?.diseases?.[disease.trim().toLowerCase()] || disease.trim())
+          .join(', ')
+      : (translations[lang]?.none || 'None');
+
+    const medicationsList = donor.medications
+      ? donor.medications
+          .split(',')
+          .map(med => med.trim())
+          .join(', ')
+      : (translations[lang]?.none || 'None');
+
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${donor.name || 'N/A'}</td>
+      <td>${donor.age || 'N/A'}</td>
+      <td>${donor.weight ? donor.weight + ' kg' : 'N/A'}</td>
+      <td class="${donor.is_eligible ? 'eligible' : 'not-eligible'}">${eligibilityText}</td>
+      <td>${reasonText}</td>
+      <td>${diseasesList}</td>
+      <td>${medicationsList}</td>
+    `;
+    tableBody.appendChild(row);
+  });
+}
+
+
+    function translateEligibilityReason(reason) {
+      if (!reason) return '';
+
+      if (reason.includes("Only") && reason.includes("since last donation")) {
+        const days = reason.match(/Only (\d+)/)?.[1] || "X";
+        return translations[lang]?.recent_donation?.replace('{days}', days) || reason;
+      }
+
+      if (reason.includes("Under minimum weight")) return translations[lang]?.under_minimum_weight || reason;
+      if (reason.includes("Health status not good")) return translations[lang]?.not_eligible_health_status || reason;
+      if (reason.includes("disqualifying diseases")) return translations[lang]?.disqualifying_diseases || reason;
+      if (reason.includes("disqualifying medications")) return translations[lang]?.disqualifying_medications || reason;
+      if (reason.toLowerCase().includes("eligible")) return translations[lang]?.you_are_eligible || reason;
+
+      return reason;
+    }
+
+    async function loadTranslations() {
+      try {
+        const response = await fetch("languages.json");
+        translations = await response.json();
+
+        if (translations[lang]) {
+          document.querySelectorAll("[data-translate]").forEach(el => {
+            const key = el.getAttribute("data-translate");
+            if (translations[lang][key]) {
+              el.textContent = translations[lang][key];
+            }
+            if (el.placeholder && translations[lang][`${key}_placeholder`]) {
+              el.placeholder = translations[lang][`${key}_placeholder`];
+            }
+          });
+        }
+      } catch (error) {
+        console.error("Error loading translations:", error);
+      }
+    }
+  </script>
+</body>
+</html>

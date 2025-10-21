@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title data-translate="terms_title">Terms of Use | Blood Link</title>
+  <script src="languages.js"> </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f9fafb;
+      color: #111;
+      padding: 2rem;
+    }
+  </style>
+</head>
+<body class="max-w-4xl mx-auto">
+    <h1 class="text-3xl mb-6" data-translate="terms_heading">Terms of Use</h1>
+    <p class="mb-4" data-translate="terms_intro">
+        By accessing or using the Blood Link website and services, you agree to comply with and be bound by the following terms and conditions.
+      </p>
+
+      <h2 class="text-xl font-semibold mt-6 mb-2" data-translate="terms_section1_title">1. User Responsibilities</h2>
+      <p class="mb-4" data-translate="terms_section1_desc">
+        You agree to provide accurate, up-to-date information and to use the platform only for lawful, medically appropriate purposes related to blood donation and coordination.
+      </p>
+
+      <h2 class="text-xl font-semibold mt-6 mb-2" data-translate="terms_section2_title">2. Account Security</h2>
+      <p class="mb-4" data-translate="terms_section2_desc">
+        You are responsible for maintaining the confidentiality of your login information. Notify us immediately if you suspect unauthorized access.
+      </p>
+
+  <h2 class="text-xl font-semibold mt-6 mb-2" data-translate="terms_section3_title">3. Intellectual Property</h2>
+  <p class="mb-4" data-translate="terms_section3_desc">
+    All content, trademarks, and designs on Blood Link are owned by our team unless stated otherwise. Reproduction without permission is prohibited.
+  </p>
+
+  <h2 class="text-xl font-semibold mt-6 mb-2" data-translate="terms_section4_title">4. Platform Availability</h2>
+  <p class="mb-4" data-translate="terms_section4_desc">
+    We strive to keep Blood Link online, but cannot guarantee 100% uptime or be liable for any temporary disruptions.
+  </p>
+
+  <h2 class="text-xl font-semibold mt-6 mb-2" data-translate="terms_section5_title">5. Governing Law</h2>
+  <p class="mb-4" data-translate="terms_section5_desc">
+    These terms are governed by the laws of the Kingdom of Saudi Arabia and, where applicable, relevant international laws and regulations.
+  </p>
+
+  <p class="text-sm text-gray-500 mt-10" data-translate="terms_footer">© 2025 Blood Link. All rights reserved.</p>
+
+<script>
+      let translations = {};
+
+// Load languages.json dynamically
+fetch('languages.json')
+  .then(response => response.json())
+  .then(data => {
+    translations = data;
+  });
+
+// Language switcher logic
+document.getElementById('language-selector').addEventListener('change', function () {
+  const lang = this.value;
+  document.querySelectorAll('[data-translate]').forEach(el => {
+    const key = el.getAttribute('data-translate');
+    if (translations[lang] && translations[lang][key]) {
+      el.innerHTML = translations[lang][key];
+    }
+  });
+  document.documentElement.lang = lang;
+});
+  </script>
+</body>
+</html>

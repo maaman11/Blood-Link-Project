@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog | Blood Link</title>
+  <script src="languages.js"> </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url('background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      background-color: #f9fafb;
+    }
+    #page-transition {
+      backdrop-filter: blur(4px);
+      background-color: rgba(255, 255, 255, 0.9);
+    }
+  </style>
+</head>
+<body>
+  <div id="page-transition" class="transition-opacity duration-700 opacity-0 min-h-screen">
+    <!-- Navbar -->
+<nav class="flex justify-between items-center px-6 py-4 bg-white shadow">
+    <div class="text-2xl font-bold">
+      Blood <span class="text-red-600">Link</span>
+    </div>
+    <ul class="flex gap-6 font-medium">
+      <li><a href="homepage.html" data-translate="nav_home">Home</a></li>
+      <li><a href="about.html" data-translate="nav_about">About</a></li>
+      <li><a href="services.html" data-translate="nav_services">Services</a></li>
+      <li><a href="blogs.html" class="underline text-red-600" data-translate="nav_blogs">Blogs</a></li>
+    </ul>
+    <a href="chooseRole.html" class="bg-red-500 text-white px-4 py-2 rounded-full shadow hover:bg-red-600" data-translate="nav_book">
+      Book Appointment
+    </a>
+  </nav>
+  
+  <!-- Blog Section -->
+  <section class="px-6 md:px-20 py-16 text-center fade-container">
+    <p class="inline-block bg-white px-4 py-1 text-sm font-medium rounded-full shadow text-gray-700 mb-4" data-translate="blog_badge">
+      📝 Blog
+    </p>
+    <h2 class="text-3xl md:text-4xl font-bold mb-2" data-translate="blog_heading">Our Blog Post</h2>
+    <p class="text-gray-500 max-w-2xl mx-auto mb-12" data-translate="blog_description">
+      Tips, stories, and insights to help you stay informed and inspired about blood donation.
+    </p>
+  
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Blog 1 -->
+      <div class="bg-white rounded-xl shadow-md overflow-hidden">
+        <img src="blood-transfusion-hero.jpg" alt="Tip" class="w-full h-48 object-cover">
+        <div class="p-4 text-left">
+          <h3 class="font-bold text-lg mb-1" data-translate="blog1_title">Why Donating Blood Matters More Than You Think</h3>
+          <p class="text-sm text-gray-600 mb-2" data-translate="blog1_desc">Learn how your donation can save up to 3 lives and why regular donors make the biggest difference.</p>
+          <p class="text-xs text-gray-400">Mar 3, 2025</p>
+          <a href="blog1.html" class="text-red-500 text-sm font-semibold hover:underline" data-translate="read_more">Read More →</a>
+        </div>
+      </div>
+  
+      <!-- Blog 2 -->
+      <div class="bg-white rounded-xl shadow-md overflow-hidden">
+        <img src="eligibility.jpg" alt="Eligibility" class="w-full h-48 object-cover">
+        <div class="p-4 text-left">
+          <h3 class="font-bold text-lg mb-1" data-translate="blog2_title">Who’s Eligible to Donate? A Quick Guide</h3>
+          <p class="text-sm text-gray-600 mb-2" data-translate="blog2_desc">Everything you need to know before donating — from age and weight to health conditions.</p>
+          <p class="text-xs text-gray-400">Mar 25, 2025</p>
+          <a href="blog2.html" class="text-red-500 text-sm font-semibold hover:underline" data-translate="read_more">Read More →</a>
+        </div>
+      </div>
+  
+      <!-- Blog 3 -->
+      <div class="bg-white rounded-xl shadow-md overflow-hidden">
+        <img src="Tracking.png" alt="Platform UI" class="w-full h-48 object-cover">
+        <div class="p-4 text-left">
+          <h3 class="font-bold text-lg mb-1" data-translate="blog3_title">How Blood Link Matches Donors with Hospitals Instantly</h3>
+          <p class="text-sm text-gray-600 mb-2" data-translate="blog3_desc">A behind-the-scenes look at how our real-time tech connects donors to patients in need.</p>
+          <p class="text-xs text-gray-400">Mar 12, 2025</p>
+          <a href="blog3.html" class="text-red-500 text-sm font-semibold hover:underline" data-translate="read_more">Read More →</a>
+        </div>
+      </div>
+  
+      <!-- Blog 4 -->
+      <div class="bg-white rounded-xl shadow-md overflow-hidden">
+        <img src="what-to-eat-during-donation.webp" alt="Eat Well" class="w-full h-48 object-cover">
+        <div class="p-4 text-left">
+          <h3 class="font-bold text-lg mb-1" data-translate="blog4_title">What to Eat Before and After Donating Blood</h3>
+          <p class="text-sm text-gray-600 mb-2" data-translate="blog4_desc">From hydration to iron-rich meals, learn what helps you donate safely and recover faster.</p>
+          <p class="text-xs text-gray-400">Apr 11, 2025</p>
+          <a href="blog4.html" class="text-red-500 text-sm font-semibold hover:underline" data-translate="read_more">Read More →</a>
+        </div>
+      </div>
+  
+      <!-- Blog 5 -->
+      <div class="bg-white rounded-xl shadow-md overflow-hidden">
+        <img src="BloodDonate_cchn.avif" alt="Blood Journey" class="w-full h-48 object-cover">
+        <div class="p-4 text-left">
+          <h3 class="font-bold text-lg mb-1" data-translate="blog5_title">The Journey of Your Blood: What Happens After Donation?</h3>
+          <p class="text-sm text-gray-600 mb-2" data-translate="blog5_desc">Discover how your donation is tested, processed, and delivered to save lives across Saudi Arabia.</p>
+          <p class="text-xs text-gray-400">Apr 11, 2025</p>
+          <a href="blog5.html" class="text-red-500 text-sm font-semibold hover:underline" data-translate="read_more">Read More →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+ <!-- Footer -->
+ <footer class="bg-gradient-to-r from-white via-cyan-50 to-white text-gray-700 text-sm mt-20 px-6 md:px-20 pt-12 pb-4 border-t">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div>
+        <h2 class="text-xl font-bold mb-2">Blood <span class="text-red-600">Link</span></h2>        
+        <p data-translate="footer_desc">Blood Link connects donors to hospitals across Saudi Arabia. Schedule your donation and help save lives.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-2" data-translate="footer_contact">Contact</h3>
+        <ul class="space-y-1">
+          <li>📞 +966 5XXXXXXX</li>
+          <li>📧 suppbloodlink@gmail.com</li>
+          <li>📍 Riyadh, Saudi Arabia</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-2" data-translate="footer_links">Quick Access</h3>
+        <ul class="space-y-1">
+          <li><a href="about.html" data-translate="nav_about">About</a></li>
+          <li><a href="services.html" data-translate="nav_services">Services</a></li>
+          <li><a href="privacy.html" data-translate="footer_privacy">Privacy Policy</a></li>
+          <li><a href="terms.html" data-translate="footer_terms">Terms of Use</a></li>
+          <li><a href="cookies.html" data-translate="footer_cookies">Cookie Usage</a></li>
+        </ul>
+        
+      </div>
+      <div>
+        <h3 class="font-semibold mb-2" data-translate="footer_social">Social Connect</h3>
+        <div class="flex space-x-3 mt-2">
+          <a href="#"><img src="linkedin-logo.png" class="w-6 h-6" alt="LinkedIn"></a>
+          <a href="#"><img src="x-logo.jpg" class="w-6 h-6" alt="X"></a>
+          <a href="#"><img src="whatsapp-logo.png" class="w-6 h-6" alt="WhatsApp"></a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-300 mt-8 pt-4 text-center text-xs text-gray-500">
+      <p data-translate="footer_copyright">© 2025 Blood Link — Empowering lives through smart blood donation. All rights reserved.</p>
+      <p class="mt-1" data-translate="footer_credit">Made with ❤️ by students in Saudi Electronic University</p>
+    </div>
+  </footer>
+
+  <script>
+    const transitionEl = document.getElementById('page-transition');
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        transitionEl.classList.remove('opacity-0');
+        transitionEl.classList.add('opacity-100');
+      }, 10);
+    });
+
+    let translations = {};
+
+// Load languages.json dynamically
+fetch('languages.json')
+  .then(response => response.json())
+  .then(data => {
+    translations = data;
+  });
+
+// Language switcher logic
+document.getElementById('language-selector').addEventListener('change', function () {
+  const lang = this.value;
+  document.querySelectorAll('[data-translate]').forEach(el => {
+    const key = el.getAttribute('data-translate');
+    if (translations[lang] && translations[lang][key]) {
+      el.innerHTML = translations[lang][key];
+    }
+  });
+  document.documentElement.lang = lang;
+});
+  </script>
+</body>
+</html>

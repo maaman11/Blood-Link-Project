@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="languages.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-translate="blood_link_home_title">Blood Link - Home</title>
+
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: url('/background.jpg') no-repeat center center fixed;
+  background-size: cover;
+  background-color: #f9fafb;
+  min-height: 100vh;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+}
+
+
+      .fade-container {
+        animation: fadeInUp 1.2s ease-out forwards;
+        transform: translateY(30px);
+        opacity: 0;
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0 12px #ffccd5;
+      }
+    </style>
+  </head>
+
+  <body>
+    <body class="bg-gray-50 text-gray-900">
+      <div id="page-transition" class="opacity-0 transition-opacity duration-700">
+
+    <!-- Navbar -->
+    <nav class="flex justify-between items-center px-6 py-4">
+      <div class="text-2xl font-bold">
+        Blood <span class="text-red-600">Link</span>
+      </div>
+      <ul class="flex gap-6 font-medium hidden md:flex">
+        <li><a href="homepage.html" class="text-black underline" data-translate="nav_home">Home</a></li>
+        <li><a href="about.html" data-translate="nav_about">About</a></li>
+        <li><a href="services.html" data-translate="nav_services">Services</a></li>
+        <li><a href="blogs.html" data-translate="nav_blogs">Blogs</a></li>
+      </ul>
+      <a href="login.html" class="bg-red-500 text-white px-4 py-2 rounded-full shadow hover:bg-red-600" data-translate="nav_book">
+        Book Appointment
+      </a>
+    </nav>
+    
+
+              <!-- Language Selector -->
+                <select id="language-selector" class="px-3 py-2 border rounded text-sm">
+                  <option value="en" data-translate="lang_en">English</option>
+                  <option value="es" data-translate="lang_es">Español</option>
+                  <option value="fr" data-translate="lang_fr">Français</option>
+                  <option value="ar" data-translate="lang_ar">العربية</option>
+                </select>
+                
+              
+
+    <!-- Hero -->
+<section class="flex flex-col-reverse md:flex-row items-center justify-between px-8 md:px-20 py-16 fade-container">
+  <div class="max-w-xl text-center md:text-left">
+    <p class="text-sm text-gray-500 mb-2" data-translate="hero_subtitle">1500+ Trusted Patients</p>
+    <h1 class="text-4xl md:text-5xl font-bold mb-4" data-translate="hero_heading">
+      Connecting lives through real-time blood donation.
+    </h1>
+    <p class="text-gray-700 mb-6 text-lg" data-translate="hero_description">
+      Experience life-saving connections through smarter, faster blood donation—because every drop matters.
+    </p>
+    <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+      <a href="chooseRole.html" class="bg-white text-red-600 px-6 py-3 rounded-full font-semibold shadow hover:bg-red-100 transition" data-translate="btn_login">Login</a>
+      <a href="createUser.html" class="bg-red-500 text-white px-6 py-3 rounded-full font-semibold shadow hover:bg-red-600 transition" data-translate="btn_signup">Sign Up</a>
+    </div>
+  </div>
+  <div class="mb-10 md:mb-0">
+    <img src="1.png" alt="Blood Link Logo" class="w-72 rounded-xl shadow-lg" />
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="flex flex-col md:flex-row gap-6 justify-center items-center px-6 py-6 fade-container">
+  <div class="bg-white shadow rounded-full px-6 py-2 flex items-center gap-2 text-sm">
+    🩸 <span data-translate="stat_donors">1200+ Active Donors</span>
+  </div>
+  <div class="bg-white shadow rounded-full px-6 py-2 flex items-center gap-2 text-sm">
+    🏥 <span data-translate="stat_partners">30+ Hospital Partners</span>
+  </div>
+  <div class="bg-white shadow rounded-full px-6 py-2 flex items-center gap-2 text-sm">
+    🔒 <span data-translate="stat_secure">MOH Approved & Secure</span>
+  </div>
+</section>
+
+<!-- Platform Highlight -->
+<section id="platform-highlight" class="flex flex-col-reverse lg:flex-row items-center justify-between px-6 md:px-20 py-20 fade-container gap-10">
+  <div class="max-w-xl">
+    <p class="inline-block bg-white px-4 py-1 text-sm font-medium rounded-full shadow text-gray-700 mb-4" data-translate="highlight_badge">
+      ✨ Platform Highlight
+    </p>
+    <h2 class="text-3xl font-bold mb-4" data-translate="highlight_heading">Our Focus: Smarter Blood Donation</h2>
+    <ul class="text-gray-700 space-y-4">
+      <li class="flex items-start gap-2">✅ <span data-translate="highlight_point1">Real-time hospital requests matched with verified donors</span></li>
+      <li class="flex items-start gap-2">✅ <span data-translate="highlight_point2">Location-based alerts for faster emergency responses</span></li>
+      <li class="flex items-start gap-2">✅ <span data-translate="highlight_point3">Intelligent donor-recipient matching by blood type & need</span></li>
+      <li class="flex items-start gap-2">✅ <span data-translate="highlight_point4">Safe, secure, and seamless donation scheduling</span></li>
+    </ul>
+    <a href="services.html" class="inline-block mt-6 bg-red-500 text-white px-6 py-2 rounded-full shadow hover:bg-red-600 transition-all" data-translate="btn_know_more">Know More</a>
+  </div>
+
+  <div class="relative">
+    <img src="background.jpg" alt="Main highlight image" class="rounded-xl shadow-lg w-96" />
+    <img src="BloodSamples.jpg" alt="Secondary image" class="w-32 h-32 rounded-xl shadow-lg absolute -bottom-6 -right-6 border-4 border-white" />
+  </div>
+</section>
+
+<!-- Impact Promise -->
+<section class="text-center py-16 bg-gradient-to-b from-white via-gray-800 to-black text-white fade-container">
+  <h2 class="text-3xl md:text-4xl font-semibold mb-10" data-translate="impact_heading">
+    We Promise Real Impact, Faster Response, and Trusted Care
+  </h2>
+  <div class="flex flex-col md:flex-row justify-center items-center gap-8 max-w-4xl mx-auto">
+    <div class="border-gray-500 md:border-r px-6">
+      <h3 class="text-xl font-bold" data-translate="impact_item1">O+ to AB–<br />Support</h3>
+      <p class="text-sm italic mt-2" data-translate="impact_desc1">We support all major blood types.</p>
+    </div>
+    <div class="border-gray-500 md:border-r px-6">
+      <h3 class="text-xl font-bold" data-translate="impact_item2">1200+ Donors<br />Registered</h3>
+      <p class="text-sm italic mt-2" data-translate="impact_desc2">And growing every day.</p>
+    </div>
+    <div class="px-6">
+      <h3 class="text-xl font-bold" data-translate="impact_item3">30+ Hospital<br />Partners</h3>
+      <p class="text-sm italic mt-2" data-translate="impact_desc3">Working with trusted medical institutions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="py-20 px-6 md:px-20 text-center fade-container">
+  <p class="inline-block bg-white px-4 py-1 text-sm font-medium rounded-full shadow text-gray-700 mb-4" data-translate="testimonials_badge">
+    💬 Testimonials
+  </p>
+  <h2 class="text-3xl md:text-4xl font-bold mb-2" data-translate="testimonials_heading">Our Patients Share Their Stories</h2>
+  <p class="text-gray-500 max-w-xl mx-auto mb-12" data-translate="testimonials_subheading">
+    Real experiences from donors who trust Blood Link with their life-saving impact.
+  </p>
+
+
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <!-- Testimonial Card -->
+    <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition transform hover:-translate-y-1">
+      <h4 class="font-semibold">John D.</h4>
+      <p class="text-sm text-gray-600 mb-1">O+ Donor — Jeddah</p>
+      <p class="text-gray-700 text-sm mt-3">
+        “Blood Link makes it so easy to help. I get notified when my blood type is needed nearby, and I know exactly where to go.”
+      </p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition transform hover:-translate-y-1">
+      <h4 class="font-semibold">Tara J.</h4>
+      <p class="text-sm text-gray-600 mb-1">O– Donor — Riyadh</p>
+      <p class="text-gray-700 text-sm mt-3">
+        “As a first-time donor, I was nervous. But the system guided me step-by-step and connected me to the right hospital. I'll definitely donate again!”
+      </p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition transform hover:-translate-y-1">
+      <h4 class="font-semibold">Nick T.J</h4>
+      <p class="text-sm text-gray-600 mb-1">AB– Donor — Riyadh</p>
+      <p class="text-gray-700 text-sm mt-3">
+        “Their reminders and tracking system make it easy to donate regularly and stay updated. I feel like I'm part of my routine now.”
+      </p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition transform hover:-translate-y-1">
+      <h4 class="font-semibold">Tim T.</h4>
+      <p class="text-sm text-gray-600 mb-1">A+ Donor — Mecca</p>
+      <p class="text-gray-700 text-sm mt-3">
+        “I’m still able to save lives. This platform proves age doesn’t limit impact. It’s easy to stay informed and contribute regularly.”
+      </p>
+    </div>
+
+    <!-- Testimonial: Lara -->
+<div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition transform hover:-translate-y-1">
+  <h4 class="font-semibold">Lara</h4>
+  <p class="text-sm text-gray-600 mb-1">A+ Donor — Abha</p>
+  <p class="text-gray-700 text-sm mt-3">
+    “Being a donor with Blood Link makes me feel connected to something bigger. Even with my busy life, the platform makes it easy to help when needed.”
+  </p>
+</div>
+
+<!-- Testimonial: Kevin J. -->
+<div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition transform hover:-translate-y-1">
+  <h4 class="font-semibold">Kevin J.</h4>
+  <p class="text-sm text-gray-600 mb-1">B+ Donor — Riyadh</p>
+  <p class="text-gray-700 text-sm mt-3">
+    “I appreciate how Blood Link keeps me informed and ready to act. Their system is smooth and the alerts are incredibly helpful.”
+  </p>
+</div>
+  </div>
+</section>
+
+ <!-- Footer -->
+ <footer class="bg-gradient-to-r from-white via-cyan-50 to-white text-gray-700 text-sm mt-20 px-6 md:px-20 pt-12 pb-4 border-t">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div>
+        <h2 class="text-xl font-bold mb-2">Blood <span class="text-red-600">Link</span></h2>
+        <p data-translate="footer_desc">Blood Link connects donors to hospitals across Saudi Arabia. Schedule your donation and help save lives.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-2" data-translate="footer_contact">Contact</h3>
+        <ul class="space-y-1">
+          <li>📞 +966 5XXXXXXX</li>
+          <li>📧 suppbloodlink@gmail.com</li>
+          <li>📍 Riyadh, Saudi Arabia</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-2" data-translate="footer_links">Quick Access</h3>
+        <ul class="space-y-1">
+          <li><a href="about.html" data-translate="nav_about">About</a></li>
+          <li><a href="services.html" data-translate="nav_services">Services</a></li>
+          <li><a href="privacy.html" data-translate="footer_privacy">Privacy Policy</a></li>
+          <li><a href="terms.html" data-translate="footer_terms">Terms of Use</a></li>
+          <li><a href="cookies.html" data-translate="footer_cookies">Cookie Usage</a></li>
+        </ul>
+        
+      </div>
+      <div>
+        <h3 class="font-semibold mb-2" data-translate="footer_social">Social Connect</h3>
+        <div class="flex space-x-3 mt-2">
+          <a href="#"><img src="linkedin-logo.png" class="w-6 h-6" alt="LinkedIn"></a>
+          <a href="#"><img src="x-logo.jpg" class="w-6 h-6" alt="X"></a>
+          <a href="#"><img src="whatsapp-logo.png" class="w-6 h-6" alt="WhatsApp"></a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-300 mt-8 pt-4 text-center text-xs text-gray-500">
+      <p data-translate="footer_copyright">© 2025 Blood Link — Empowering lives through smart blood donation. All rights reserved.</p>
+      <p class="mt-1" data-translate="footer_credit">Made with ❤️ by students in Saudi Electronic University</p>
+    </div>
+  </footer>
+
+    <script>
+      const transitionEl = document.getElementById('page-transition');
+    
+      // Fade in on load
+      window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+          transitionEl.classList.remove('opacity-0');
+          transitionEl.classList.add('opacity-100');
+        }, 10);
+      });
+    
+      // Add fade-out before navigating
+      document.querySelectorAll('a').forEach(link => {
+        if (link.hostname === window.location.hostname && link.getAttribute('target') !== '_blank') {
+          link.addEventListener('click', e => {
+            e.preventDefault();
+            const href = link.getAttribute('href');
+    
+            transitionEl.classList.remove('opacity-100');
+            transitionEl.classList.add('opacity-0');
+    
+            setTimeout(() => {
+              window.location.href = href;
+            }, 500); // match duration to CSS
+          });
+        }
+      });
+
+      let translations = {};
+
+  // Load language file
+  fetch('languages.json')
+    .then(res => res.json())
+    .then(data => {
+      translations = data;
+      const lang = localStorage.getItem('language') || 'en';
+      applyTranslations(lang);
+      document.getElementById('language-selector').value = lang;
+    });
+
+  // Apply translations
+  function applyTranslations(lang) {
+    document.querySelectorAll('[data-translate]').forEach(el => {
+      const key = el.getAttribute('data-translate');
+      if (translations[lang] && translations[lang][key]) {
+        el.textContent = translations[lang][key];
+      }
+    });
+
+    document.querySelectorAll('[data-translate-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-translate-placeholder');
+      if (translations[lang] && translations[lang][key]) {
+        el.placeholder = translations[lang][key];
+      }
+    });
+
+    document.querySelectorAll('option[data-translate]').forEach(option => {
+      const key = option.getAttribute('data-translate');
+      if (translations[lang] && translations[lang][key]) {
+        option.textContent = translations[lang][key];
+      }
+    });
+
+    document.documentElement.lang = lang;
+  }
+
+  // Handle language change
+  document.getElementById('language-selector').addEventListener('change', function () {
+    const lang = this.value;
+    localStorage.setItem('language', lang);
+    applyTranslations(lang); // Optionally reload if needed
+  });
+
+  // Optional: Fade transition
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      transitionEl.classList.remove('opacity-0');
+      transitionEl.classList.add('opacity-100');
+    }, 10);
+  });
+
+  document.querySelectorAll('a').forEach(link => {
+    if (link.hostname === window.location.hostname && link.getAttribute('target') !== '_blank') {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const href = link.getAttribute('href');
+        transitionEl.classList.remove('opacity-100');
+        transitionEl.classList.add('opacity-0');
+        setTimeout(() => window.location.href = href, 500);
+      });
+    }
+  });
+    </script>    
+  </body>
+</html>

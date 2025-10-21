@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Who’s Eligible to Donate? A Quick Guide | Blood Link</title>
+  <script src="languages.js"> </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url('background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      background-color: #f9fafb;
+    }
+    #page-transition {
+      backdrop-filter: blur(4px);
+      background-color: rgba(255, 255, 255, 0.95);
+    }
+  </style>
+</head>
+<body>
+  <div id="page-transition" class="transition-opacity duration-700 opacity-0 min-h-screen">
+    <nav class="flex justify-between items-center px-6 py-4 bg-white shadow">
+      <div class="text-2xl font-bold">
+        Blood <span class="text-red-600">Link</span>
+      </div>
+      <ul class="flex gap-6 font-medium">
+        <li><a href="homepage.html" data-translate="nav_home">Home</a></li>
+        <li><a href="about.html" data-translate="nav_about">About</a></li>
+        <li><a href="services.html" data-translate="nav_services">Services</a></li>
+        <li><a href="blogs.html" class="underline text-red-600" data-translate="nav_blogs">Blogs</a></li>
+      </ul>
+      <a href="chooseRole.html" class="bg-red-500 text-white px-4 py-2 rounded-full shadow hover:bg-red-600" data-translate="nav_book">
+        Book Appointment
+      </a>
+    </nav>
+
+    <section class="px-6 md:px-20 py-16 text-left fade-container max-w-4xl mx-auto">
+      <p class="text-xs text-gray-500 mb-2" data-translate="blog2_date">Mar 25, 2025</p>
+      <h1 class="text-3xl font-bold mb-4" data-translate="blog2_title">Who’s Eligible to Donate? A Quick Guide</h1>
+      <div class="text-gray-700 text-md leading-7 space-y-4">
+        <p data-translate="blog2_intro">To donate blood, you must generally be:</p>
+        <ul class="list-disc pl-6">
+          <li data-translate="blog2_li1">At least 18 years old (or 16–17 with parental consent in some areas)</li>
+          <li data-translate="blog2_li2">Weigh at least 50kg</li>
+          <li data-translate="blog2_li3">In good health with no major recent illnesses</li>
+        </ul>
+        <p data-translate="blog2_note">
+          Those with recent surgeries, infections, or certain medical conditions may be deferred. Always check with your local center.
+        </p>
+      </div>
+    </section>    
+      <div class="mt-10">
+        <a href="blogs.html" class="text-red-600 font-semibold hover:underline" data-translate="back_to_blog">← Back to Blog</a>
+      </div>
+    </section>
+  </div>
+
+<!-- Footer -->
+<footer class="bg-gradient-to-r from-white via-cyan-50 to-white text-gray-700 text-sm mt-20 px-6 md:px-20 pt-12 pb-4 border-t">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+    <div>
+      <h2 class="text-xl font-bold mb-2">Blood <span class="text-red-600">Link</span></h2>      
+      <p data-translate="footer_desc">Blood Link connects donors to hospitals across Saudi Arabia. Schedule your donation and help save lives.</p>
+    </div>
+    <div>
+      <h3 class="font-semibold mb-2" data-translate="footer_contact">Contact</h3>
+      <ul class="space-y-1">
+        <li>📞 +966 5XXXXXXX</li>
+        <li>📧 suppbloodlink@gmail.com</li>
+        <li>📍 Riyadh, Saudi Arabia</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-semibold mb-2" data-translate="footer_links">Quick Access</h3>
+      <ul class="space-y-1">
+        <li><a href="about.html" data-translate="nav_about">About</a></li>
+        <li><a href="services.html" data-translate="nav_services">Services</a></li>
+        <li><a href="privacy.html" data-translate="footer_privacy">Privacy Policy</a></li>
+        <li><a href="terms.html" data-translate="footer_terms">Terms of Use</a></li>
+        <li><a href="cookies.html" data-translate="footer_cookies">Cookie Usage</a></li>
+      </ul>
+      
+    </div>
+    <div>
+      <h3 class="font-semibold mb-2" data-translate="footer_social">Social Connect</h3>
+      <div class="flex space-x-3 mt-2">
+        <a href="#"><img src="linkedin-logo.png" class="w-6 h-6" alt="LinkedIn"></a>
+        <a href="#"><img src="x-logo.jpg" class="w-6 h-6" alt="X"></a>
+        <a href="#"><img src="whatsapp-logo.png" class="w-6 h-6" alt="WhatsApp"></a>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-gray-300 mt-8 pt-4 text-center text-xs text-gray-500">
+    <p data-translate="footer_copyright">© 2025 Blood Link — Empowering lives through smart blood donation. All rights reserved.</p>
+    <p class="mt-1" data-translate="footer_credit">Made with ❤️ by students in Saudi Electronic University</p>
+  </div>
+</footer>
+
+  <script>
+    const transitionEl = document.getElementById('page-transition');
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        transitionEl.classList.remove('opacity-0');
+        transitionEl.classList.add('opacity-100');
+      }, 10);
+    });
+
+    let translations = {};
+
+// Load languages.json dynamically
+fetch('languages.json')
+  .then(response => response.json())
+  .then(data => {
+    translations = data;
+  });
+
+// Language switcher logic
+document.getElementById('language-selector').addEventListener('change', function () {
+  const lang = this.value;
+  document.querySelectorAll('[data-translate]').forEach(el => {
+    const key = el.getAttribute('data-translate');
+    if (translations[lang] && translations[lang][key]) {
+      el.innerHTML = translations[lang][key];
+    }
+  });
+  document.documentElement.lang = lang;
+});
+  </script>
+</body>
+</html>
